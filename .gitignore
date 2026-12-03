@@ -58,7 +58,7 @@ pip-wheel-metadata/
 # Brain Tumor MRI datasets
 # DO NOT upload large/private datasets to GitHub
 # ------------------------------------------------------------
-data/
+/data/
 dataset/
 datasets/
 Data/
@@ -123,7 +123,7 @@ checkpoint/
 runs/
 outputs/
 output/
-results/
+/results/
 experiments/
 experiment/
 logs/
@@ -258,3 +258,13 @@ mlruns/
 *.key
 credentials.json
 service-account.json
+
+# --- Added by the repository audit -----------------------------------------------------
+# Preprocessed dataset caches and raw MATLAB case files (large, downloadable)
+*.npz
+*.mat
+# Project working folders, created locally. ANCHORED with a leading '/' so they only match the
+# top-level folders: an unanchored `data/` or `models/` would also swallow the source packages
+# src/brain_tumor/data/ and src/brain_tumor/models/.
+/models/
+/artifacts/

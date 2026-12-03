@@ -1,0 +1,136 @@
+# Default configuration. Every hyper-parameter below was copied from the notebook that
+# originally ran the experiment (named in `notebook:`); nothing here was tuned or changed.
+#
+# Paths can be overridden without editing this file via environment variables:
+#   BTDL_DATA_DIR, BTDL_MODELS_DIR, BTDL_RESULTS_DIR   (see .env.example)
+# Relative paths are resolved against the repository root.
+
+seed: 42
+
+paths:
+  data_dir: data          # raw .mat files, split CSVs, preprocessed_224.npz
+  models_dir: models      # checkpoints (*.pt) -- git-ignored
+  results_dir: results    # metrics CSV/JSON, plots -- git-ignored
+
+data:
+  img_size: 224
+  test_size: 0.15         # fraction of patients held out for testing
+  val_size: 0.15          # fraction of patients held out for validation
+  split_seed: 42
+  num_workers: 2
+
+experiments:
+  # ---- classification (notebooks 02-05) -------------------------------------------
+  ann_baseline:
+    display_name: ANN baseline
+    notebook: 02_ANN_Baseline
+    model: ann
+    task: classification
+    batch_size: 32
+    scheduler: none        # notebooks 02/03 used a constant learning rate and no clipping
+    grad_clip: null
+    class_weights: false
+    phases:
+      - {name: train, epochs: 30, lr: 1.0e-3, patience: 7, checkpoint: ann_baseline}
+
+  custom_cnn:
+    display_name: Custom CNN
+    notebook: 03_Custom_CNN
+    model: custom_cnn
+    task: classification
+    batch_size: 32
+    scheduler: none
+    grad_clip: null
+    class_weights: false
+    phases:
+      - {name: train, epochs: 40, lr: 1.0e-3, patience: 8, checkpoint: custom_cnn}
+
+  custom_cnn_weighted:
+    display_name: Custom CNN + class weights
+    notebook: 03_Custom_CNN
+    model: custom_cnn
+    task: classification
+    batch_size: 32
+    scheduler: none
+    grad_clip: null
+    class_weights: true
+    phases:
+      - {name: train, epochs: 40, lr: 1.0e-3, patience: 8, checkpoint: custom_cnn_weighted}
+
+  cnn_ann_hybrid:
+    display_name: CNN-ANN hybrid
+    notebook: 05_CNN_ANN_Hybrid
+    model: cnn_ann_hybrid
+    task: classification
+    batch_size: 32
+    scheduler: cosine      # notebooks 04/05 added a cosine schedule and gradient clipping
+    grad_clip: 1.0
+    class_weights: false
+    phases:
+      # patience == epochs: early stopping never cuts the schedule short
+      - {name: train, epochs: 30, lr: 3.0e-4, patience: 30, checkpoint: cnn_ann_hybrid}
+
+  resnet50:
+    display_name: resnet50 (fine-tuned)
+    notebook: 04_Transfer_Learning
+    model: resnet50
+    task: classification
+    batch_size: 32
+    scheduler: cosine
+    grad_clip: 1.0
+    class_weights: true
+    phases:
+      - {name: head, epochs: 5,  lr: 1.0e-3, patience: 5, freeze_backbone: true, checkpoint: resnet50_head}
+      - {name: finetune, epochs: 20, lr: 1.0e-4, patience: 7, checkpoint: resnet50_ft}
+
+  efficientnet_b0:
+    display_name: efficientnet_b0 (fine-tuned)
+    notebook: 04_Transfer_Learning
+    model: efficientnet_b0
+    task: classification
+    batch_size: 32
+    scheduler: cosine
+    grad_clip: 1.0
+    class_weights: true
+    phases:
+      - {name: head, epochs: 5,  lr: 1.0e-3, patience: 5, freeze_backbone: true, checkpoint: efficientnet_b0_head}
+      - {name: finetune, epochs: 20, lr: 1.0e-4, patience: 7, checkpoint: efficientnet_b0_ft}
+
+  mobilenet_v2:
+    display_name: mobilenet_v2 (fine-tuned)
+    notebook: 04_Transfer_Learning
+    model: mobilenet_v2
+    task: classification
+    batch_size: 32
+    scheduler: cosine
+    grad_clip: 1.0
+    class_weights: true
+    phases:
+      - {name: head, epochs: 5,  lr: 1.0e-3, patience: 5, freeze_backbone: true, checkpoint: mobilenet_v2_head}
+      - {name: finetune, epochs: 20, lr: 1.0e-4, patience: 7, checkpoint: mobilenet_v2_ft}
+
+  # ---- segmentation (notebooks 06-07) ---------------------------------------------
+  unet:
+    display_name: U-Net
+    notebook: 06_UNet_Segmentation
+    model: unet
+    task: segmentation
+    batch_size: 16
+    scheduler: cosine
+    grad_clip: 1.0
+    loss: bce_dice
+    phases:
+      - {name: train, epochs: 40, lr: 1.0e-3, patience: 40, checkpoint: unet_v1}
+
+  unet_resnet34:
+    display_name: U-Net (ResNet34 encoder)
+    notebook: 07_UNet_v2_Pretrained_Encoder
+    model: unet_resnet34
+    task: segmentation
+    batch_size: 16
+    scheduler: cosine
+    grad_clip: 1.0
+    loss: bce_focal_tversky
+    phases:
+      - {name: decoder_warmup, epochs: 8,  lr: 1.0e-3, patience: 8,  freeze_backbone: true, checkpoint: unet_resnet34_head}
+      - {name: finetune,       epochs: 45, lr: 1.0e-4, patience: 45, checkpoint: unet_resnet34_ft}

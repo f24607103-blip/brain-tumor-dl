@@ -1,7 +1,2 @@
-streamlit
-torch
-torchvision
-numpy
-opencv-python-headless
-matplotlib
-Pillow
+# The app shares the project dependencies; install everything from the repository root.
+-r ../requirements.txt

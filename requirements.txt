@@ -1,0 +1,21 @@
+# Runtime dependencies for training, evaluation and the Streamlit app.
+#
+# Lower bounds are the oldest releases that provide the APIs this code relies on
+# (e.g. torch.load(weights_only=), torchvision weight enums, matplotlib.colormaps,
+# st.cache_resource). Only the versions pinned in requirements-tested.txt have actually
+# been run; use that file if you need an exact, known-good environment.
+#
+# GPU users: install a CUDA build of torch/torchvision first, following
+# https://pytorch.org/get-started/locally/, then `pip install -r requirements.txt`.
+torch>=2.0,<3
+torchvision>=0.15,<1
+numpy>=1.24
+pandas>=2.0
+scikit-learn>=1.2
+opencv-python-headless>=4.8
+h5py>=3.8
+matplotlib>=3.5
+Pillow>=10.0
+PyYAML>=6.0
+requests>=2.28
+streamlit>=1.30
