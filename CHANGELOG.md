@@ -1,3 +1,4 @@
+
 # Changelog
 
 All notable changes to this project are documented here. The format follows
@@ -6,7 +7,7 @@ All notable changes to this project are documented here. The format follows
 ## [0.1.0] - 2026-12-03
 
 Repository audit and professionalization. **No notebook was modified** and no experimental result was
-re-run or changed; the Results in the README are the ones recorded in the notebooks' saved outputs.
+re-run or changed; the results in the README are the ones recorded in the notebooks' saved outputs.
 
 ### Added
 - `src/brain_tumor/` package extracted from the notebooks: preprocessing and augmentation, dataset loading, patient-level
@@ -22,6 +23,7 @@ re-run or changed; the Results in the README are the ones recorded in the notebo
 - `requirements.txt`, `requirements-tested.txt` (exact versions), `requirements-dev.txt`, `pyproject.toml` (packaging, pytest, ruff).
 - Rewritten `README.md`; this `CHANGELOG.md`.
 - `.gitignore`: added `*.npz`, `*.mat`, `models/`, `artifacts/`.
+- MIT `LICENSE` file for the project's original code.
 
 ### Changed
 - **Streamlit app** now uses the package, shows a checkpoint-status panel, and prefers explicit 3-channel input for the ResNet34 U-Net
@@ -56,4 +58,5 @@ re-run or changed; the Results in the README are the ones recorded in the notebo
 - The notebooks still contain Google Drive paths, duplicated helper code and duplicated cells. They are kept as the experimental record.
 - The notebooks' results table has two "Custom CNN v2" rows whose training code is not in any committed notebook.
 - Notebook 09 (cross-validation, ONNX export, scalability) is not ported to the package.
-- No `LICENSE` has been added yet (the owner needs to choose one).
+- Real-dataset training and GPU execution have not been independently verified as part of this repository audit.
+- Third-party datasets and dependencies remain subject to their own licenses and usage restrictions. The MIT License applies to the project's original code.
